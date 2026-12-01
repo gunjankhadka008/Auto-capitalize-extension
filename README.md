@@ -3,7 +3,7 @@
 Makes your life easier by saving you a **Shift** keypress every time you type. Automatically capitalizes the first letter of every sentence and common proper nouns across all websites—including Google Search, Gmail, ChatGPT, Notion, Messenger, Instagram DMs and other social media—while smartly ignoring emails, URLs, and manual backspace overrides.
 
 ## Features
-* **Smart Sentence Capitalization:** Capitalizes the first letter of a text field, a new line, and after sentence-ending punctuation (`.`, `?`, `!`, `…`, `。`, `！`, `？`), including closing quotes/brackets and opening quotes like `"hello`. Common abbreviations such as `e.g.` and `i.e.` are skipped.
+* **Smart Sentence Capitalization:** Capitalizes the first letter of a text field, a new line, and after sentence-ending punctuation (`.` `?` `!` `…`, plus their full-width versions), including closing quotes/brackets and opening quotes like `"hello`. Common abbreviations such as `e.g.` and `i.e.` are skipped.
 * **Smart Words (Proper Nouns):** Fixes the casing of "I", countries, cities, languages, nationalities, days, months, popular brands and common names as you finish typing them (e.g. `united states` → `United States`, `youtube` → `YouTube`).
 * **Works in Rich Editors:** Messenger, Instagram DMs, WhatsApp Web, Facebook comments and other Lexical/React-based editors are supported.
 * **Single-Use Backspace Override:** Hit Backspace once on an auto-capitalized letter and retype it to keep it lowercase. Delete that letter again and capitalization switches back on. Backspace right after an auto-fixed word (like `Nepal`) restores exactly what you typed.
@@ -13,7 +13,7 @@ Makes your life easier by saving you a **Shift** keypress every time you type. A
 * **100% Private & Lightweight:** Runs completely locally in your browser with zero tracking or external network requests.
 
 ## How to Install
-1. Download the latest **`Auto-Capitalize-2.0.0.zip`** file from the [Releases](https://github.com/gunjankhadka008/Auto-capitalize-extension/releases) page and unzip it.
+1. Download the latest **`Auto-Capitalize-2.0.1.zip`** file from the [Releases](https://github.com/gunjankhadka008/Auto-capitalize-extension/releases) page and unzip it.
 2. Open Chrome and navigate to `chrome://extensions`.
 3. Toggle **Developer mode** ON in the top-right corner.
 4. Click **Load unpacked** and select the unzipped folder. *(Keep the unzipped folder on your computer so Chrome can load it).*
@@ -29,6 +29,10 @@ chrome.storage.local.set({ customWords: ["Bhaktapur", "Anjali"] });
 Words are matched case-insensitively and typed back in exactly the casing you provide.
 
 ## Changelog
+### 2.0.1
+* Added the extension icon.
+* Popup links now point to this repository.
+
 ### 2.0.0
 * Rebuilt the typing engine so it works in Messenger and Instagram DMs.
 * Added smart capitalization for proper nouns, "I", and brands.
@@ -41,7 +45,7 @@ Words are matched case-insensitively and typed back in exactly the casing you pr
 ## Feedback, Bugs & Feature Requests
 Found a bug, edge case, or have an idea to make **Auto Capitalize** even better? I'd love to hear from you!
 * **Email:** [gunjankhadka8@gmail.com](mailto:gunjankhadka8@gmail.com)
-* **GitHub Issues:** [Open an Issue](https://github.com)
+* **GitHub Issues:** [Open an Issue](https://github.com/gunjankhadka008/Auto-capitalize-extension/issues)
 
 ---
 
