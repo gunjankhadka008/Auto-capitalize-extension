@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Capitalize 1.0",
+  "version": "1.0",
+  "description": "Automatically capitalizes the first letter of every sentence across all websites.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto Capitalize 1.0"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
