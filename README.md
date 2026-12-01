@@ -18,7 +18,8 @@ Found a bug, edge case, or have an idea to make **Auto Capitalize** even better?
 ---
 
 ## Connect & Follow
-Follow my journey, projects, and updates on Instagram:
+Follow my journey, projects, and updates:
+* **LinkedIn:** [Gunjan Khadka](https://www.linkedin.com/in/gunjan-khadka-31685b411/)
 * **Instagram:** [@yvrj.khadka](https://instagram.com)
 
 ---
