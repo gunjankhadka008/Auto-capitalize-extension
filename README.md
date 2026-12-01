@@ -13,7 +13,7 @@ Makes your life easier by saving you a **Shift** keypress every time you type. A
 * **100% Private & Lightweight:** Runs completely locally in your browser with zero tracking or external network requests.
 
 ## How to Install
-1. Download the latest **`Auto-Capitalize-2.0.0.zip`** file from the [Releases](https://github.com) page and unzip it.
+1. Download the latest **`Auto-Capitalize-2.0.0.zip`** file from the [Releases](https://github.com/gunjankhadka008/Auto-capitalize-extension/releases) page and unzip it.
 2. Open Chrome and navigate to `chrome://extensions`.
 3. Toggle **Developer mode** ON in the top-right corner.
 4. Click **Load unpacked** and select the unzipped folder. *(Keep the unzipped folder on your computer so Chrome can load it).*
