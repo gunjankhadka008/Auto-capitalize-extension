@@ -30,7 +30,6 @@ Words are matched case-insensitively and typed back in exactly the casing you pr
 
 ## Changelog
 ### 2.0.1
-* Added the extension icon.
 * Popup links now point to this repository.
 
 ### 2.0.0
