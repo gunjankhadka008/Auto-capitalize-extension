@@ -1,3 +1,18 @@
+let isExtensionEnabled = true;
+
+// Read initial On/Off state from Chrome storage
+if (typeof chrome !== "undefined" && chrome.storage) {
+  chrome.storage.local.get({ enabled: true }, (data) => {
+    isExtensionEnabled = data.enabled;
+  });
+
+  // Update immediately across all open tabs when user flips the popup switch
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.enabled) {
+      isExtensionEnabled = changes.enabled.newValue;
+    }
+  });
+}
 let isInternalEdit = false;
 const ignoredPositions = new WeakMap();
 const justBackspacedZero = new WeakSet();
@@ -33,6 +48,8 @@ function getIgnoredSet(element) {
 
 // Track Backspace/Delete as a single-use override at the deleted character's index
 document.addEventListener("keydown", (event) => {
+  if (!isExtensionEnabled || isInternalEdit) return;
+
   if (event.key === "Backspace" || event.key === "Delete") {
     const target = event.composedPath ? event.composedPath()[0] : event.target;
     if (!target) return;

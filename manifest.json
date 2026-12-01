@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Auto Capitalize 1.0",
-  "version": "1.0.1",
-  "description": "Makes your life easier by saving you a Shift keypress every time you type.",
+  "version": "1.1.0",
+  "description": "Automatically capitalizes the first letter of every sentence across all websites.",
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Auto Capitalize 1.0"
