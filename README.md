@@ -3,14 +3,14 @@
 Makes your life easier by saving you a **Shift** keypress every time you type. Automatically capitalizes the first letter of every sentence across all websites—including Google Search, Gmail, ChatGPT, Notion, and social media—while smartly ignoring emails, URLs, and manual backspace overrides.
 
 ## Features
-* **Smart Sentence Capitalization:** Automatically capitalizes the first letter of a text field, new paragraph, and after sentence-ending punctuation (`.`, `?`, `!`, `…`).
+* **Smart Sentence Capitalization:** Automatically capitalizes the first letter of a text field, new paragraph, and after sentence-ending punctuation (`.`, `?`, `!`, `…`, including closing quotes/brackets).
 * **1-Click On/Off Toggle:** Pause or resume auto-capitalization anytime directly from the toolbar popup.
 * **Email & URL Safe:** Automatically detects email addresses (`@`) and website domains (`.com`, `.np`, `https://`, etc.) and keeps them lowercase.
 * **Single-Use Backspace Override:** Hit Backspace once on an auto-capitalized letter to keep it lowercase without disabling the extension.
 * **100% Private & Lightweight:** Runs completely locally in your browser with zero tracking or external network requests.
 
 ## How to Install
-1. Download the latest **`Auto-Capitalize-1.1.0.zip`** file from the [Releases](https://github.com) page and unzip it.
+1. Download the latest **`Auto-Capitalize-1.1.1.zip`** file from the [Releases](https://github.com) page and unzip it.
 2. Open Chrome and navigate to `chrome://extensions`.
 3. Toggle **Developer mode** ON in the top-right corner.
 4. Click **Load unpacked** and select the unzipped folder. *(Keep the unzipped folder on your computer so Chrome can load it).*
@@ -31,10 +31,9 @@ Follow my journey, projects, and updates:
 
 ---
 
-## Support the Developer
-**Auto Capitalize** is 100% free and open-source. If it saves you time, you can support future updates:
+## Support the Developer (100% Free & Optional)
+**Auto Capitalize** is—and will always remain—**100% free and open-source**. There are no paywalls, subscriptions, or expectations to pay anything. However, if it saves you time and you ever feel like buying me a coffee, any voluntary support is genuinely appreciated:
 
-* **International Supporters:** *(Coming soon — Gumroad tip jar link)*
-* **Supporters in Nepal (eSewa / Khalti / Fonepay):**
+* **Supporters in Nepal (Fonepay / Rastriya Banijya Bank / eSewa / Khalti):**
 
-  <img src="support-qr.png" alt="Support via QR" width="200" />
+  <img src="support-qr.png" alt="Support via QR" width="280" />
