@@ -15,6 +15,7 @@ Found a bug, edge case, or have an idea to make **Auto Capitalize** even better?
 * **Email:** [gunjankhadka8@gmail.com](mailto:gunjankhadka8@://gmail.com)
 * **GitHub Issues:** [Open an Issue](https://github.com)
 
+
 ---
 
 ## Connect & Follow
