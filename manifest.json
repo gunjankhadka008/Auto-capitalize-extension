@@ -1,19 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Auto Capitalize 1.0",
-  "version": "1.1.0",
-  "description": "Automatically capitalizes the first letter of every sentence across all websites.",
+  "name": "Auto Capitalize",
+  "version": "2.0.0",
+  "description": "Automatically capitalizes the first letter of every sentence and proper nouns across all websites while respecting emails, URLs, and manual overrides.",
   "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Auto Capitalize 1.0"
+    "default_title": "Auto Capitalize"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "js": ["dictionary.js", "content.js"],
       "run_at": "document_start",
-      "all_frames": true
+      "all_frames": true,
+      "match_about_blank": true
     }
   ]
 }

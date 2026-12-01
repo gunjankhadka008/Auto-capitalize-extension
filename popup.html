@@ -10,16 +10,11 @@
       margin: 0;
       color: #1f2937;
       background: #ffffff;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      user-select: none;
     }
     h1 {
       font-size: 15px;
-      margin: 0;
+      margin: 0 0 10px 0;
       font-weight: 600;
     }
     .status-row {
@@ -31,6 +26,7 @@
       padding: 8px 12px;
       border-radius: 8px;
       margin-bottom: 12px;
+      cursor: pointer;
     }
     .status-label {
       font-size: 13px;
@@ -40,12 +36,12 @@
     .status-label.off {
       color: #6b7280;
     }
-    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
       width: 40px;
       height: 22px;
+      pointer-events: none;
     }
     .switch input {
       opacity: 0;
@@ -54,7 +50,6 @@
     }
     .slider {
       position: absolute;
-      cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
       background-color: #d1d5db;
       transition: 0.2s;
@@ -110,11 +105,9 @@
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>Auto Capitalize</h1>
-  </div>
+  <h1>Auto Capitalize</h1>
 
-  <div class="status-row">
+  <div id="statusRow" class="status-row">
     <span id="statusText" class="status-label">Active</span>
     <label class="switch">
       <input type="checkbox" id="toggleSwitch" checked>

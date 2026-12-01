@@ -1,26 +1,22 @@
-const toggleSwitch = document.getElementById("toggleSwitch");
-const statusText = document.getElementById("statusText");
+document.addEventListener("DOMContentLoaded", () => {
+  const statusRow = document.getElementById("statusRow");
+  const toggleSwitch = document.getElementById("toggleSwitch");
+  const statusText = document.getElementById("statusText");
 
-function updateUI(isEnabled) {
-  toggleSwitch.checked = isEnabled;
-  if (isEnabled) {
-    statusText.textContent = "Active";
-    statusText.classList.remove("off");
-  } else {
-    statusText.textContent = "Paused";
-    statusText.classList.add("off");
+  function updateUI(isEnabled) {
+    toggleSwitch.checked = isEnabled;
+    statusText.textContent = isEnabled ? "Active" : "Paused";
+    statusText.classList.toggle("off", !isEnabled);
   }
-}
 
-// Load saved state when popup opens (defaults to true)
-chrome.storage.local.get({ enabled: true }, (data) => {
-  updateUI(data.enabled);
-});
+  chrome.storage.local.get({ enabled: true }, (data) => {
+    updateUI(Boolean(data.enabled));
+  });
 
-// Save new state whenever user flips the switch
-toggleSwitch.addEventListener("change", () => {
-  const isEnabled = toggleSwitch.checked;
-  chrome.storage.local.set({ enabled: isEnabled }, () => {
-    updateUI(isEnabled);
+  statusRow.addEventListener("click", () => {
+    const nextState = !toggleSwitch.checked;
+    chrome.storage.local.set({ enabled: nextState }, () => {
+      updateUI(nextState);
+    });
   });
 });
