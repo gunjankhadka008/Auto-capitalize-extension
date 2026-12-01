@@ -1,13 +1,95 @@
 let isInternalEdit = false;
+const ignoredPositions = new WeakMap();
+const justBackspacedZero = new WeakSet();
 
-function capitalizeText(text) {
-  // 1. Capitalize the very first letter of a field or new paragraph/line
-  text = text.replace(/^(\s*)([a-z])/, (_, space, letter) => space + letter.toUpperCase());
+function isEmailOrUrlField(target) {
+  if (!target || target.tagName !== "INPUT") return false;
 
-  // 2. Capitalize after a full stop (.), exclamation (!), or question mark (?) + space(s)
+  const type = (target.type || "").toLowerCase();
+  if (["email", "url", "password", "username"].includes(type)) return true;
+
+  const attrs = [
+    target.name,
+    target.id,
+    target.placeholder,
+    target.getAttribute("autocomplete"),
+    target.getAttribute("aria-label")
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  return /\b(email|e-mail|username|user_name|userid|login|website|url|domain)\b/.test(attrs);
+}
+
+function getIgnoredSet(element) {
+  let set = ignoredPositions.get(element);
+  if (!set) {
+    set = new Set();
+    ignoredPositions.set(element, set);
+  }
+  return set;
+}
+
+// Track Backspace/Delete as a single-use override at the deleted character's index
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Backspace" || event.key === "Delete") {
+    const target = event.composedPath ? event.composedPath()[0] : event.target;
+    if (!target) return;
+
+    const editableRoot = target.isContentEditable ? target : target.closest?.('[contenteditable="true"]');
+    const activeEl = editableRoot || target;
+    const ignored = getIgnoredSet(activeEl);
+
+    if (typeof target.selectionStart === "number") {
+      const deletedIdx = event.key === "Backspace" ? target.selectionStart - 1 : target.selectionStart;
+      if (deletedIdx >= 0) {
+        ignored.add(deletedIdx);
+        if (deletedIdx === 0) justBackspacedZero.add(activeEl);
+      }
+    } else if (editableRoot) {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const offset = sel.getRangeAt(0).startOffset;
+        const deletedIdx = event.key === "Backspace" ? offset - 1 : offset;
+        if (deletedIdx >= 0) {
+          ignored.add(deletedIdx);
+          if (deletedIdx === 0) justBackspacedZero.add(editableRoot);
+        }
+      }
+    }
+  }
+}, true);
+
+function transformText(text, cursorIndex, ignoredSet) {
+  // Rule A: Auto-revert to lowercase if user just typed '@' for an email
+  const emailRevert = text.replace(
+    /(^|\s)([A-Z][a-zA-Z0-9._%+-]*@)$/,
+    (_, prefix, emailStart) => prefix + emailStart.toLowerCase()
+  );
+  if (emailRevert !== text) return emailRevert;
+
+  // Rule B: Auto-revert URLs/domains typed without spaces
+  const urlRevert = text.replace(
+    /(^|\s)((?:https?:\/\/|www\.)\S*|[A-Z][a-z0-9-]+\.(?:com|org|net|io|np|edu|gov|co|dev|app|ai))$/i,
+    (_, prefix, domain) => prefix + domain.toLowerCase()
+  );
+  if (urlRevert !== text) return urlRevert;
+
+  // Single-use Backspace Override: skip capitalization ONCE, then immediately re-arm!
+  const charIndex = cursorIndex - 1;
+  if (ignoredSet && ignoredSet.has(charIndex)) {
+    ignoredSet.delete(charIndex);
+    return text;
+  }
+
+  // Rule C: Capitalize very first letter of field/line (ignoring leading spaces)
+  text = text.replace(/^(\s*)([a-z])$/, (_, space, letter) => space + letter.toUpperCase());
+
+  // Rule D: Capitalize after . ! ? followed by space(s)
   text = text.replace(/([.!?]\s+)([a-z])$/, (_, punctuation, letter) => punctuation + letter.toUpperCase());
 
-  // 3. Capitalize after a newline character inside multiline textareas
+  // Rule E: Capitalize after a newline inside multiline textareas
   text = text.replace(/(\n\s*)([a-z])$/, (_, newline, letter) => newline + letter.toUpperCase());
 
   return text;
@@ -16,26 +98,35 @@ function capitalizeText(text) {
 document.addEventListener("input", (event) => {
   if (isInternalEdit) return;
 
-  // Use composedPath()[0] to catch inputs even inside Shadow DOM components
   const target = event.composedPath ? event.composedPath()[0] : event.target;
   if (!target) return;
 
-  // Case A: Standard <input> and <textarea> elements
+  if (isEmailOrUrlField(target)) return;
+
+  // Case 1: Standard <input> and <textarea>
   if (
     target.tagName === "TEXTAREA" ||
-    (target.tagName === "INPUT" && /^(text|search|url|email|tel|)$/i.test(target.type))
+    (target.tagName === "INPUT" && /^(text|search|tel|)$/i.test(target.type))
   ) {
     const start = target.selectionStart;
     const end = target.selectionEnd;
 
+    if (target.value.length === 0) {
+      if (!justBackspacedZero.has(target)) {
+        ignoredPositions.delete(target);
+      }
+      justBackspacedZero.delete(target);
+      return;
+    }
+
     if (start === end && start >= 1) {
       const text = target.value;
       const beforeCursor = text.slice(0, start);
-      const updatedBefore = capitalizeText(beforeCursor);
+      const ignored = getIgnoredSet(target);
+      const updatedBefore = transformText(beforeCursor, start, ignored);
 
       if (updatedBefore !== beforeCursor) {
         isInternalEdit = true;
-        // setRangeText updates only the changed character without breaking React state
         target.setRangeText(updatedBefore, 0, start, "end");
         target.dispatchEvent(new Event("input", { bubbles: true }));
         isInternalEdit = false;
@@ -44,7 +135,7 @@ document.addEventListener("input", (event) => {
     return;
   }
 
-  // Case B: Rich-text / contentEditable editors (ChatGPT, Gmail, Notion, WhatsApp, Docs)
+  // Case 2: Rich-text / contentEditable editors (ChatGPT, Gmail, Notion, etc.)
   const editableRoot = target.isContentEditable ? target : target.closest?.('[contenteditable="true"]');
   if (editableRoot) {
     const selection = window.getSelection();
@@ -57,28 +148,31 @@ document.addEventListener("input", (event) => {
       const offset = range.startOffset;
       const text = node.textContent;
       const beforeCursor = text.slice(0, offset);
-      const updatedBefore = capitalizeText(beforeCursor);
+      const ignored = getIgnoredSet(editableRoot);
+      const updatedBefore = transformText(beforeCursor, offset, ignored);
 
       if (updatedBefore !== beforeCursor) {
         isInternalEdit = true;
 
-        // Replace just the single lowercase character right before the cursor
-        const charRange = document.createRange();
-        charRange.setStart(node, offset - 1);
-        charRange.setEnd(node, offset);
-        charRange.deleteContents();
+        let diffStart = 0;
+        while (diffStart < beforeCursor.length && beforeCursor[diffStart] === updatedBefore[diffStart]) {
+          diffStart++;
+        }
 
-        const capitalizedChar = document.createTextNode(updatedBefore.slice(-1));
-        charRange.insertNode(capitalizedChar);
+        const replaceRange = document.createRange();
+        replaceRange.setStart(node, diffStart);
+        replaceRange.setEnd(node, offset);
+        replaceRange.deleteContents();
 
-        // Move cursor cleanly after the newly inserted uppercase letter
+        const replacementNode = document.createTextNode(updatedBefore.slice(diffStart));
+        replaceRange.insertNode(replacementNode);
+
         const newRange = document.createRange();
-        newRange.setStartAfter(capitalizedChar);
+        newRange.setStartAfter(replacementNode);
         newRange.collapse(true);
         selection.removeAllRanges();
         selection.addRange(newRange);
 
-        // Notify frameworks (ProseMirror / React) that content changed
         editableRoot.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
         isInternalEdit = false;
       }
