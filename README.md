@@ -15,12 +15,11 @@ Found a bug, edge case, or have an idea to make **Auto Capitalize** even better?
 * **Email:** [gunjankhadka8@gmail.com](mailto:gunjankhadka8@://gmail.com)
 * **GitHub Issues:** [Open an Issue](https://github.com)
 
-
 ---
 
 ## Connect & Follow
 Follow my journey, projects, and updates on Instagram:
-* **Instagram:** [@yvrj.khadka](https://www.instagram.com/yvrj.khadka/)
+* **Instagram:** [@yvrj.khadka](https://instagram.com)
 
 ---
 
