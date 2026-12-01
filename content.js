@@ -104,7 +104,10 @@ function transformText(text, cursorIndex, ignoredSet) {
   text = text.replace(/^(\s*)([a-z])$/, (_, space, letter) => space + letter.toUpperCase());
 
   // Rule D: Capitalize after . ! ? followed by space(s)
-  text = text.replace(/([.!?]\s+)([a-z])$/, (_, punctuation, letter) => punctuation + letter.toUpperCase());
+  text = text.replace(
+  /([.!?…]+["')\]”’]?[\s\u00A0]+)([a-z])$/,
+  (_, punctuation, letter) => punctuation + letter.toUpperCase()
+);
 
   // Rule E: Capitalize after a newline inside multiline textareas
   text = text.replace(/(\n\s*)([a-z])$/, (_, newline, letter) => newline + letter.toUpperCase());
